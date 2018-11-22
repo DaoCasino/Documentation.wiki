@@ -11,7 +11,7 @@
 <a name="general"></a>
 ## General
 
-We're unsing `gitlab ci` (with autopulling from `github`). Only authorized ones can deploy it to our servers. Alos it provides build with following stages:
+We're using `gitlab ci` (with autopulling from `github`). Only authorised user can deploy it to our servers. Also, it provides build with following stages:
 
 1. [Build](ci#build)
 2. [Deploy](ci#deploy)
@@ -100,7 +100,7 @@ stages:
 ```
 
 
-Then you should declare it. The basic declarement is:
+Then you should declare it. The basic declaration is:
 ```yaml
 test:
     image: node:alpine
