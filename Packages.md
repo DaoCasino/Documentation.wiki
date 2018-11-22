@@ -82,6 +82,7 @@ Splitted one:
 sh docker_build_bankroller.sh
 ```
 
+<a name="bankroller-core-deploy"></a>
 #### How to deploy bankroller-core to stage server
 
 First of all you should be registered in `gitlab` and be a `DaoCasino` team member.
@@ -131,7 +132,7 @@ To build this containers localy you need just to run this from root folder repos
 ```bash
 docker build -f packages/bankroller-client-react/Dockerfile -t bankroller-client-react .
 ```
-
+<a name="bankroller-client-deploy"></a>
 #### How to deploy bankroller client to stage server
 As well as [bankroller core](Packages#bankroller-core-deploy) it is deployable from [gitlab](https://gitlab.com/daocasino/dc-monorepo/pipelines).
 
