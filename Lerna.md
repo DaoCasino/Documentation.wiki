@@ -15,6 +15,8 @@
 
 <a name="general"></a>
 ## General
+
+To publish anything to our account token from `.npmrc` (our account) is needed.
 <a name="usage"></a>
 ## Usage
 
@@ -204,4 +206,4 @@ When run with this flag, `lerna publish` will skip all confirmation prompts.
 Call [`lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#readme) directly, instead.
 
 ### `--skip-git`
-When publishing you can skip pushing packages to git (user [monorepotools](https://github.com/daocasino/monorepo-tools) instead).
+When publishing you can skip pushing packages to git (use [monorepotools](https://github.com/daocasino/monorepo-tools) instead).
