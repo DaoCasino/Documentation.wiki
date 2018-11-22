@@ -21,16 +21,16 @@ To publish anything to our account token from `.npmrc` (our account) is needed.
 ## Usage
 
 ```sh
-$ npm install -g lerna
-$ lerna bootstrap
+npm install -g lerna
+lerna bootstrap
 ```
 
-This will create a dummy `VERSION` file as well as a `packages` folder.
+This will create a dummy file and a `packages` folder.
 <a name="bootstrap"></a>
 ### Bootstrap
 
 ```sh
-$ lerna bootstrap
+lerna bootstrap
 ```
 
 1. Link together all packages that depend on each other.
@@ -39,7 +39,7 @@ $ lerna bootstrap
 ### Updated
 
 ```sh
-$ lerna updated
+lerna updated
 ```
 
 1. Check which `packages` have changed since the last release, and log it.
@@ -48,7 +48,7 @@ $ lerna updated
 ### Publishing
 
 ```sh
-$ lerna publish
+lerna publish
 ```
 
 1. Publish each module in `packages` that has been updated since the last version to npm with the tag `prerelease`.
@@ -68,17 +68,16 @@ releasing. This means that you only publish a new version of a package when you 
 
 ```sh
 lerna publish          # publish packages that have changed since the last release
-lerna publish from-git # explicitly publish packages tagged in current commit
+lerna publish from-git # publish packages tagged in current commit
 ```
 
 When run, this command does one of the following things:
 
-* Publish packages updated since the last release (calling [`lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#readme) behind the scenes).
-  * This is the legacy behavior of lerna 2.x
+* Publish packages updated since the last release (calling `lerna version`)
 * Publish packages tagged in the current commit (`from-git`).
 * Publish an unversioned "canary" release of packages (and their dependents) updated in the previous commit.
 
-> Lerna will never publish packages which are marked as private (`"private": true` in the `package.json`).
+> It will never publish packages which are marked as private.
 
 **Note:** to publish scoped packages, you need to add the following to each `package.json`:
 
@@ -92,15 +91,13 @@ When run, this command does one of the following things:
 
 ### bump `from-git`
 
-In addition to the semver keywords supported by [`lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#positionals),
+In addition to the semver keywords supported by `lerna version`
 `lerna publish` also supports the `from-git` keyword.
 This will identify packages tagged by `lerna version` and publish them to npm.
-This is useful in CI scenarios where you wish to manually increment versions,
-but have the package contents themselves consistently published by an automated process.
 
 ## Options
 
-`lerna publish` supports all of the options provided by [`lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#options) in addition to the following:
+`lerna publish` supports all of the options provided by `lerna version` in addition to the following:
 
 * [`--canary`](#--canary)
 * [`--npm-client <client>`](#--npm-client-client)
@@ -115,7 +112,6 @@ but have the package contents themselves consistently published by an automated 
 ```sh
 lerna publish --canary
 # 1.0.0 => 1.0.1-alpha.0+${SHA} of packages changed since the previous commit
-# a subsequent canary publish will yield 1.0.1-alpha.1+${SHA}, etc
 
 lerna publish --canary --preid beta
 # 1.0.0 => 1.0.1-beta.0+${SHA}
@@ -126,9 +122,7 @@ lerna publish --canary preminor
 # 1.0.0 => 1.1.0-alpha.0+${SHA}
 ```
 
-When run with this flag, `lerna publish` publishes packages in a more granular way (per commit). Before publishing to npm, it creates the new `version` tag by taking the current `version`, bumping it to the next _minor_ version, adding the provided meta suffix (defaults to `alpha`) and appending the current git sha (ex: `1.0.0` becomes `1.1.0-alpha.81e3b443`).
-
-> The intended use case for this flag is a per commit level release or nightly release.
+When run with this flag, `lerna publish` publishes packages in a more granular way (per commit). Before publishing to npm, it creates the new `version` tag by taking the current `version`, bumping it to the next _minor_ version, adding the provided meta and appending the current git sha (ex: `1.0.0` becomes `1.1.0-alpha.${SHA}`).
 
 ### `--npm-client <client>`
 
@@ -170,8 +164,6 @@ By default, `lerna` will verify the logged-in npm user's access to the packages 
 
 If you are using a third-party registry that does not support `npm access ls-packages`, you will need to pass this flag (or set `command.publish.verifyAccess` to `false` in lerna.json).
 
-> Please use with caution
-
 ### `--registry <url>`
 
 When run with this flag, forwarded npm commands will use the specified registry for your package(s).
@@ -203,7 +195,7 @@ When run with this flag, `lerna publish` will skip all confirmation prompts.
 
 ### `--skip-npm`
 
-Call [`lerna version`](https://github.com/lerna/lerna/tree/master/commands/version#readme) directly, instead.
+For this case you can call `lerna version` directly. It skips publishing to [`npm`](https://npmjs.com) registry.
 
 ### `--skip-git`
 When publishing you can skip pushing packages to git (use [monorepotools](https://github.com/daocasino/monorepo-tools) instead).
