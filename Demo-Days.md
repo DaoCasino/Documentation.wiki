@@ -1,6 +1,6 @@
-*   [Demo Days](Demo) 
-    *   [2018.11.23](Demo#day1)
-    *   [2018.12.07](Demo#day2)
+*   [Demo Days](Demo-Days) 
+    *   [2018.11.23](Demo-Days#day1)
+    *   [2018.12.07](Demo-Days#day2)
 
 
 <a name="day1"></a>
