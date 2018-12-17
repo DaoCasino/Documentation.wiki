@@ -6,11 +6,12 @@ $ code .
 ```
 ## Сreate your features
 ```
-$ git checkout -b my-cool-feat
+$ git checkout -b [nick]-my-cool-feat
 ... write your code
 $ git add .
 $ git commit -m "commit message"
 ```
+^ [nick] - Your nick in github.
 ### Commit message format
 ```
 feat: add hat wobble
